@@ -14,6 +14,9 @@ authors:
   - Lu Mi
 url_pdf: https://arxiv.org/abs/2610.34052
 url_code: https://github.com/NeuroAIHub/EISep
+poster:
+  pdf: poster.pdf
+  preview: poster-preview.png
 summary: 'Learnable excitatory–inhibitory separation improves recurrent learning stability, continual learning, and reinforcement learning control.'
 tags: [Reinforcement Learning, Continual Learning, NeuroAI]
 method: EISep

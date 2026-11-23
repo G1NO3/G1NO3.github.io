@@ -10,6 +10,9 @@
     <div class="paper-links">
       {{ with .Params.url_pdf }}<a href="{{ . }}">Read paper ↗</a>{{ end }}
       {{ with .Params.url_code }}<a href="{{ . }}">Code ↗</a>{{ end }}
+      {{ with .Params.poster }}
+        {{ with $.Resources.GetMatch .pdf }}<a href="{{ .RelPermalink }}">Poster PDF ↗</a>{{ end }}
+      {{ end }}
       {{ range .Params.links }}<a href="{{ .url }}">{{ .name }} ↗</a>{{ end }}
     </div>
   </header>
@@ -24,6 +27,20 @@
       {{ end }}
     {{ end }}
     {{ .Content }}
+    {{ with .Params.poster }}
+      {{ $preview := $.Resources.GetMatch .preview }}
+      {{ with $.Resources.GetMatch .pdf }}
+        {{ $pdf := .RelPermalink }}
+        {{ with $preview }}
+          <section aria-labelledby="poster-heading">
+            <h2 id="poster-heading">Conference poster</h2>
+            <figure>
+              <a href="{{ $pdf }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="View the conference poster PDF for {{ $.Title }}" loading="lazy" decoding="async"></a>
+            </figure>
+          </section>
+        {{ end }}
+      {{ end }}
+    {{ end }}
   </div>
   <div class="detail-contact"><p>Interested in this research?</p><a href="mailto:jwang3617@gatech.edu">Get in touch ↗</a></div>
 </main>
