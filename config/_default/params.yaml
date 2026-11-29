@@ -58,3 +58,7 @@ features:
     enable: false
   privacy_pack:
     enable: false
+
+# See README.md for Formspree setup.
+feedback:
+  formspree_id: 'xgakbnjr'

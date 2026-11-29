@@ -60,5 +60,6 @@
   <section id="contact" class="contact-line" aria-label="Contact">
     <p>{{ .Params.contact.text }} <a href="mailto:{{ .Params.contact.email }}">{{ .Params.contact.email }}</a></p>
   </section>
+  {{ partial "research/feedback.html" . }}
 </main>
 {{ end }}

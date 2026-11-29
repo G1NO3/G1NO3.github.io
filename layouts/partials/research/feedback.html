@@ -1,0 +1,26 @@
+{{ with site.Params.feedback.formspree_id }}
+  {{ if findRE `^[a-zA-Z0-9]+$` . }}
+    <section class="site-feedback" aria-labelledby="feedback-heading" data-feedback>
+      <h2 id="feedback-heading">Leave a comment</h2>
+      <form action="https://formspree.io/f/{{ . }}" method="post" data-comment-form>
+        <p id="feedback-privacy">Sent privately to Jiyi via Formspree.</p>
+        <input type="hidden" name="feedback_type" value="comment">
+        <textarea name="message" rows="3" maxlength="2000" required aria-label="Your comment"
+                  aria-describedby="feedback-privacy" placeholder="Write a comment…"></textarea>
+        <div class="feedback-actions">
+          <button class="action-primary" type="submit">Send comment</button>
+          <p role="status" data-comment-status></p>
+        </div>
+      </form>
+      <div class="feedback-actions feedback-likes" data-like-controls hidden>
+        <button class="action-secondary" type="button" data-like-button>
+          <span aria-hidden="true">♥</span><span data-like-label>Like this site</span>
+        </button>
+        <p role="status" data-like-status></p>
+      </div>
+    </section>
+    {{ with resources.Get "js/site-feedback.js" | minify | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+  {{ end }}
+{{ end }}

@@ -18,6 +18,14 @@ hugo --minify
 
 The deployment workflow builds and publishes the site when changes are pushed to `main`.
 
+## Private homepage feedback
+
+1. Create a [Formspree form](https://help.formspree.io/articles/building-your-form/building-an-html-form) in your account. Set **Target Email** to the verified address where you want feedback delivered. This form works without a visitor email field.
+2. In the form's **Integration** tab, copy the public endpoint (`https://formspree.io/f/FORM_ID`). Set `feedback.formspree_id` in [`config/_default/params.yaml`](config/_default/params.yaml) to the final `FORM_ID` segment. The feedback box appears after configuration.
+3. Build or deploy the site and submit a test comment and like. Confirm they appear in your Formspree submissions and inbox.
+
+Formspree records private `comment` and `like` submissions in the same form, distinguished by `feedback_type`. No submissions or public like count appear on the website. A successful like is remembered in the visitor's browser to discourage repeated clicks.
+
 ## Content and layout
 
 - `content/authors/admin/_index.md`: biography, education, experience, and skills.

@@ -140,6 +140,19 @@ body.page-wrapper{background:var(--research-bg);color:var(--research-text)}
 .home-simple .paper-row{padding:21px 0;grid-template-columns:125px minmax(0,1fr);gap:20px}
 .contact-line{border-top:1px solid var(--research-line);padding:24px 0;margin:38px 0 20px;font-size:.85rem;color:var(--research-muted)}
 .contact-line a{color:var(--research-accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.site-feedback{max-width:460px;margin:0 0 38px;padding:18px 20px;border:1px solid var(--research-line);border-radius:7px;background:var(--research-paper)}
+.research-site .site-feedback h2{margin:0 0 6px;font-size:1.4rem}
+.site-feedback p{font-size:.8rem;color:var(--research-muted)}
+.site-feedback textarea{display:block;width:100%;max-height:12rem;margin:12px 0;padding:10px 12px;resize:vertical;border:1px solid var(--research-line);border-radius:5px;background:var(--research-bg);color:var(--research-text);font:inherit;font-size:.875rem}
+.site-feedback textarea::placeholder{color:var(--research-muted)}
+.feedback-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.feedback-likes{margin-top:14px;padding-top:14px;border-top:1px solid var(--research-line)}
+.feedback-likes[hidden]{display:none}
+.site-feedback button{cursor:pointer}
+.research-site .site-feedback button{gap:7px;padding:6px 12px;min-height:40px}
+.site-feedback button:disabled{cursor:default;opacity:.7}
+.site-feedback :is(textarea,button):focus-visible{outline:2px solid var(--research-accent);outline-offset:3px}
+@media print{.site-feedback{display:none}}
 @media(max-width:680px){.home-simple .profile-hero{grid-template-columns:1fr;gap:24px;padding:30px 0 0}.home-simple .hero-portrait{display:block;width:110px}.home-simple .hero-portrait img{aspect-ratio:1}.home-simple .paper-row{grid-template-columns:1fr;gap:10px}.home-simple .research-section{padding-top:32px}}
 @media(min-width:1500px){.profile-hero{padding-top:85px}}
 @media(max-width:900px){.profile-hero{gap:35px;grid-template-columns:minmax(0,1fr) 220px}.current-research{gap:22px}.current-copy{padding:24px 0 24px 24px}.learning-loop{padding:24px 18px}.contact-section{grid-template-columns:1fr}.contact-actions{flex-direction:row;justify-content:flex-start}.background-grid{gap:28px}}
